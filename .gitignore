@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Dataset and Models (large files)
+yolo_dataset/
+models/
+!models/.gitkeep
+inference_results/
+!inference_results/.gitkeep
+
+# Logs
+*.log
+digital_inspector.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Training artifacts
+runs/
+wandb/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Large data files (keep originals in repo if needed)
+# Uncomment if PDFs are too large
+# pdfs/
+# *.pdf
+
+# Annotations backups
+*_backup.json
+
+# YOLO training outputs
+*.pt
+!yolov8*.pt  # Keep pretrained models if downloaded
+
+

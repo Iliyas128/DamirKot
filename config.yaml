@@ -1,0 +1,58 @@
+# Configuration file for Digital Inspector project
+
+# Paths
+paths:
+  pdfs: "pdfs"
+  selected_annotations: "selected_annotations.json"
+  masked_annotations: "masked_annotations.json"
+  yolo_dataset: "yolo_dataset"
+  models_output: "models"
+  inference_output: "inference_results"
+
+# Dataset preparation
+dataset:
+  pdf_dpi: 300  # DPI for PDF to image conversion
+  train_split: 0.8  # 80% train, 20% validation
+  random_seed: 42
+  
+# Class mapping
+classes:
+  0: "signature"
+  1: "stamp"
+  2: "qr_code"
+  3: "background"  # All masked annotations
+
+# Training parameters
+training:
+  model: "yolov8n.pt"  # yolov8n.pt, yolov8s.pt, yolov8m.pt, yolov8l.pt, yolov8x.pt
+  epochs: 100
+  imgsz: 640
+  batch: 16
+  patience: 20
+  project_name: "digital_inspector"
+  
+  # Augmentations
+  augmentation:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 10
+    translate: 0.1
+    scale: 0.2
+    flipud: 0.0
+    fliplr: 0.5
+    mosaic: 1.0
+
+# Inference parameters
+inference:
+  conf_threshold: 0.25  # Confidence threshold
+  iou_threshold: 0.45   # NMS IoU threshold
+  target_classes: [0, 1, 2]  # Classes to display (ignore class 3)
+  
+  # Visualization colors (BGR format)
+  colors:
+    signature: [0, 255, 0]    # Green
+    stamp: [255, 0, 0]         # Blue
+    qr_code: [0, 0, 255]       # Red
+
+
